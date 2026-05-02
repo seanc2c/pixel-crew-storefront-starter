@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
+/* BRAND TOKENS — change these per client to retheme the entire site. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: oklch(98% 0.005 80);
+  --color-surface: oklch(96% 0.01 80);
+  --color-ink: oklch(18% 0.014 260);
+  --color-ink-soft: oklch(35% 0.014 260);
+  --color-mute: oklch(58% 0.012 260);
+  --color-line: oklch(88% 0.014 80);
+  --color-accent: oklch(62% 0.24 25);
+  --color-accent-2: oklch(56% 0.22 258);
+
+  --text-display: clamp(2.75rem, 1rem + 7vw, 7rem);
+  --text-section: clamp(1.75rem, 1rem + 2.4vw, 3rem);
+  --space-section: clamp(4rem, 3rem + 5vw, 8rem);
+  --radius-card: 1.25rem;
+  --duration-fast: 180ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-mute: var(--color-mute);
+  --color-line: var(--color-line);
+  --color-accent: var(--color-accent);
+  --color-accent-2: var(--color-accent-2);
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-bricolage);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { background: var(--color-bg); color: var(--color-ink); }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--color-ink); color: var(--color-bg); }
+
+.font-display {
+  font-family: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
+  font-stretch: 90%;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.4rem;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.4rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all var(--duration-fast) var(--ease-out-expo);
+}
+.btn-ghost:hover { background: var(--color-ink); color: var(--color-bg); transform: translateY(-2px); }
+
+.surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-mute);
 }
